@@ -83,19 +83,19 @@ Some image areas will be obscured by phone controls, as shown in the mockup.
 
 ## Approved decisions
 
-| Area | Requirement |
-| --- | --- |
-| Resolution | One button cycles HD / 4K. Do not add an independent 1080 button. |
-| Frame rate | One button cycles 24p / 30p. No 60p. |
-| Exposure readout | Replace the mock aperture value with actual signed EV, such as EV +0.0. |
-| Aperture | Deferred to a later version; no aperture adjustment in this pass. |
-| Zoom | Display magnification, such as 0.5x, 1x, and 2x, not millimeters. |
-| Zoom ceiling | Maximum displayed zoom is 8x, or the device's lower supported maximum. |
-| Lock | One button locks focus and exposure together; tapping again restores continuous AF and AE. |
-| Appearance | SF Symbols, translucent backgrounds, no added UI animations or animated panel transitions. |
-| Symbol maintenance | Centralize camera-chrome SF Symbol names in a dedicated source file. |
-| Portrait | Retain the existing composition through landscape approval; rework it afterward in separate Phase 5. |
-| Future features | Clearly unavailable, disabled controls; no fake values or functionality. |
+| Area               | Requirement                                                                                          |
+| ------------------ | ---------------------------------------------------------------------------------------------------- |
+| Resolution         | One button cycles HD / 4K. Do not add an independent 1080 button.                                    |
+| Frame rate         | One button cycles 24p / 30p. No 60p.                                                                 |
+| Exposure readout   | Replace the mock aperture value with actual signed EV, such as EV +0.0.                              |
+| Aperture           | Deferred to a later version; no aperture adjustment in this pass.                                    |
+| Zoom               | Display magnification, such as 0.5x, 1x, and 2x, not millimeters.                                    |
+| Zoom ceiling       | Maximum displayed zoom is 8x, or the device's lower supported maximum.                               |
+| Lock               | One button locks focus and exposure together; tapping again restores continuous AF and AE.           |
+| Appearance         | SF Symbols, translucent backgrounds, no added UI animations or animated panel transitions.           |
+| Symbol maintenance | Centralize camera-chrome SF Symbol names in a dedicated source file.                                 |
+| Portrait           | Retain the existing composition through landscape approval; rework it afterward in separate Phase 5. |
+| Future features    | Clearly unavailable, disabled controls; no fake values or functionality.                             |
 
 ## Landscape composition
 
@@ -192,14 +192,14 @@ must reflect applied device state, including format fallback.
 
 ## Future-feature affordances
 
-| Feature | This pass | Later activation |
-| --- | --- | --- |
-| Microphone source | Disabled, labeled unavailable | Real available-input selection in audio Phase 7 |
-| Audio meters | Reserved unavailable state; no green sample bars | Actual capture-derived levels after audio refactor |
-| Photos | Disabled icon/label; no fake thumbnail | Real library access and browsing |
-| ISO | Disabled unavailable slot | Real manual exposure implementation |
-| Shutter | Disabled unavailable slot | Real manual exposure implementation |
-| Aperture | No adjustable control | Separate hardware-capability investigation |
+| Feature           | This pass                                        | Later activation                                   |
+| ----------------- | ------------------------------------------------ | -------------------------------------------------- |
+| Microphone source | Disabled, labeled unavailable                    | Real available-input selection in audio Phase 7    |
+| Audio meters      | Reserved unavailable state; no green sample bars | Actual capture-derived levels after audio refactor |
+| Photos            | Disabled icon/label; no fake thumbnail           | Real library access and browsing                   |
+| ISO               | Disabled unavailable slot                        | Real manual exposure implementation                |
+| Shutter           | Disabled unavailable slot                        | Real manual exposure implementation                |
+| Aperture          | No adjustable control                            | Separate hardware-capability investigation         |
 
 Saving a recording to Photos already works; that does not mean library
 browsing or thumbnail permissions are implemented.
@@ -287,7 +287,7 @@ Portrait acceptance checks:
 - [ ] Zoom, format, EV, Focus, and combined Lock behave identically to landscape.
 - [ ] Record/Stop placement stays stable across startup, recording, and stopping.
 - [ ] Large text uses fixed alternate layouts without scrolling controls,
-  overlapping controls, or reducing hit targets.
+      overlapping controls, or reducing hit targets.
 - [ ] VoiceOver order and panel focus follow the portrait arrangement.
 - [ ] Idle rotation preserves settings and confirmed device state between layouts.
 - [ ] Portrait recording stays portrait; HDMI stays horizontal and UI-free.
@@ -295,14 +295,14 @@ Portrait acceptance checks:
 
 ## On-device acceptance checklist
 
-- [ ] Landscape Right layout follows the mockup without safe-area clipping.
-- [ ] No extra orientations are enabled; existing Portrait + Landscape Right
-      support remains unchanged.
-- [ ] Preview remains uncropped at HD and 4K; overlays do not enter HDMI.
-- [ ] Resolution and frame-rate buttons cycle correctly and show applied state.
-- [ ] Format changes are blocked during startup, recording, and stopping.
-- [ ] Zoom presets/range reflect hardware; all inputs stop at 8x or lower.
-- [ ] Combined Lock freezes focus and exposure; a second tap restores both.
+- [x ] Landscape Right layout follows the mockup without safe-area clipping.
+- [x ] No extra orientations are enabled; existing Portrait + Landscape Right
+  support remains unchanged.
+- [x ] Preview remains uncropped at HD and 4K; overlays do not enter HDMI.
+- [x ] Resolution and frame-rate buttons cycle correctly and show applied state.
+- [x ] Format changes are blocked during startup, recording, and stopping.
+- [x ] Zoom presets/range reflect hardware; all inputs stop at 8x or lower.
+- [x ] Combined Lock freezes focus and exposure; a second tap restores both.
 - [ ] Mixed focus/exposure states never display a confirmed combined lock.
 - [ ] Locked preview taps and VoiceOver point actions do not change AF/AE.
 - [ ] Zoom and EV remain usable while combined lock is active.
@@ -312,10 +312,10 @@ Portrait acceptance checks:
 - [ ] HDMI remains clean, horizontal, and 1080p with phone portrait/landscape.
 - [ ] HDMI connection/disconnection during a take does not disturb the phone lock.
 - [ ] Portrait layout remains functional with the shared zoom/lock behavior.
-- [ ] Future controls are clearly unavailable and cannot be activated.
-- [ ] No decorative animations in the redesigned landscape interface.
-- [ ] VoiceOver, large text, and bright-scene contrast remain usable.
-- [ ] Saved clips retain correct framing, orientation, and audio.
+- [x ] Future controls are clearly unavailable and cannot be activated.
+- [x ] No decorative animations in the redesigned landscape interface.
+- [? ] VoiceOver, large text, and bright-scene contrast remain usable.
+- [x ] Saved clips retain correct framing, orientation, and audio.
 
 ## Out of scope
 
@@ -323,3 +323,7 @@ External-audio backend work, Photos browsing, manual ISO/shutter/aperture,
 face/subject tracking, and new supported orientations require separate
 implementation approval. Portrait redesign is approved as Phase 5, not part
 of the initial landscape delivery.
+
+## added October 2023 :
+
+audio-metering-input-control-plan.md this is an outline for implementing audio input UI and metering.
